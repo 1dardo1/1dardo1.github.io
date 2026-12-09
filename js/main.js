@@ -90,7 +90,7 @@ const translations = {
       submit: 'Send message',
       sending: 'Sending…',
       directly: 'Or reach me directly',
-      print: 'Save this CV as PDF',
+      print: 'View / download my CV (PDF)',
       success: 'Message sent! I\'ll get back to you as soon as possible.',
       error: 'Something went wrong sending your message. Please try emailing me directly at crlsmartinvelazquez@gmail.com.',
     },
@@ -194,7 +194,7 @@ const translations = {
       submit: 'Enviar mensaje',
       sending: 'Enviando…',
       directly: 'O escríbeme directamente',
-      print: 'Guardar este CV en PDF',
+      print: 'Ver / descargar mi CV (PDF)',
       success: '¡Mensaje enviado! Te responderé lo antes posible.',
       error: 'No se pudo enviar el mensaje. Prueba a escribirme directamente a crlsmartinvelazquez@gmail.com.',
     },
@@ -321,8 +321,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// ===== Save as PDF (uses the print stylesheet) =====
-document.getElementById('print-cv').addEventListener('click', () => window.print());
 
 // ===== Real-time professional experience clock =====
 const EXPERIENCE_START = new Date('2026-02-02T00:00:00');
