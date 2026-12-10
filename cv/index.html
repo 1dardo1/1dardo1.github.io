@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Carlos Martín Velázquez</title>
+<meta name="description" content="CV of Carlos Martín Velázquez, Backend / Fullstack Developer (.NET · Java · Angular). Download it as PDF.">
+<link rel="canonical" href="https://1dardo1.github.io/cv/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../">← Portfolio</a>
+  <a class="download" href="Carlos-Martin-Velazquez-CV.pdf" download>↓ Download PDF</a>
+</div>
+
+<main class="page">
+  <header>
+    <div>
+      <h1>Carlos Martín Velázquez</h1>
+      <p class="role">Backend / Fullstack Developer · .NET · Java · Angular</p>
+    </div>
+    <ul class="contact">
+      <li>Spain · Open to remote / hybrid</li>
+      <li><a href="mailto:crlsmartinvelazquez@gmail.com">crlsmartinvelazquez@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/carlos-martín-velázquez-825393302">linkedin.com/in/carlos-martín-velázquez</a></li>
+      <li><a href="https://github.com/1dardo1">github.com/1dardo1</a> · <a href="https://1dardo1.github.io/">1dardo1.github.io</a></li>
+    </ul>
+  </header>
+
+  <p class="summary">
+    Computer Science and Engineering graduate working as a .NET Backend Developer at Mecalux, building and maintaining
+    backend software for warehouse management systems. I care about clean architecture, tests and documented decisions,
+    and I use AI-assisted development (Claude Code) daily in my own projects. Currently studying a Master's in
+    AI-Powered Software Development, with my sights set on Software Architecture and AI Engineering.
+  </p>
+
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <div><span class="entry-title">.NET Backend Developer</span> · <span class="entry-org">Mecalux</span></div>
+      <span class="entry-date">Feb 2026 – Present</span>
+    </div>
+    <p class="entry-sub">Logistics · Warehouse management systems</p>
+    <ul class="bullets">
+      <li>Develop and maintain backend software in <b>C#</b> on both <b>.NET Framework</b> and modern <b>.NET</b>.</li>
+      <li>Troubleshoot, debug and fix software defects, including production issues.</li>
+      <li>Write and run unit tests for the code I deliver.</li>
+      <li>Built REST APIs in .NET and work with <b>PostgreSQL</b> relational databases.</li>
+      <li>Work with <b>Git</b> and <b>Azure DevOps</b> (Repos, pull requests, <b>Pipelines</b> CI/CD) in <b>agile</b> sprints.</li>
+    </ul>
+  </div>
+
+  <div class="entry" style="margin-bottom:1.6mm">
+    <div class="entry-head">
+      <div><span class="entry-title">Software Development Intern</span> · <span class="entry-org">Mecalux</span></div>
+      <span class="entry-date">Oct 2025 – Nov 2025</span>
+    </div>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <div><span class="entry-title">Devtools RAG System</span> · <span class="entry-org">REST API · event-driven · open source</span></div>
+      <a class="entry-date" href="https://github.com/1dardo1/devtools-rag-ingestion">github.com/1dardo1/devtools-rag-ingestion</a>
+    </div>
+    <ul class="bullets">
+      <li>RAG system over developer docs, split into services. The ingestion service is a <b>REST API (FastAPI)</b> deployed publicly with OpenAPI docs.</li>
+      <li>Hexagonal architecture; each document and its event are written in one PostgreSQL transaction (transactional outbox); versioned event contracts.</li>
+      <li>27 ADRs, 270+ tests including integration tests against real containers, 99% coverage floor enforced in CI.</li>
+    </ul>
+    <p class="tech"><b>Stack:</b> Python · FastAPI · PostgreSQL · Docker · GitHub Actions · Render + Neon</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <div><span class="entry-title">D&amp;D Helper</span> · <span class="entry-org">Angular · PWA + Android</span></div>
+      <a class="entry-date" href="https://github.com/1dardo1/DnD_helper">github.com/1dardo1/DnD_helper</a>
+    </div>
+    <ul class="bullets">
+      <li>Offline-first, bilingual companion app: compendium browser, character builder and a rules engine; installable as PWA and Android APK.</li>
+      <li>100+ spec files and a CI pipeline that never publishes a build failing its checks; Python scraper builds the data.</li>
+    </ul>
+    <p class="tech"><b>Stack:</b> Angular 21 · TypeScript · Signals · Vitest · Capacitor · Python · GitHub Actions</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <div><span class="entry-title">LCP Builder</span> · <span class="entry-org">Flutter · open source</span></div>
+      <a class="entry-date" href="https://github.com/1dardo1/lcp-builder">github.com/1dardo1/lcp-builder</a>
+    </div>
+    <ul class="bullets">
+      <li>Cross-platform visual editor that generates game content packs from forms instead of hand-written JSON.</li>
+      <li>Clean/Hexagonal architecture, every PR reviewed, 380+ tests and CI/CD.</li>
+    </ul>
+    <p class="tech"><b>Stack:</b> Flutter · Dart · Material 3 · GitHub Actions</p>
+  </div>
+
+  <div class="two-col">
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Backend</dt><dd>C# / .NET, .NET Framework, Java, Python, FastAPI, REST APIs</dd>
+        <dt>Frontend</dt><dd>Angular, TypeScript, JavaScript, HTML5, CSS3, Flutter</dd>
+        <dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB</dd>
+        <dt>Tools</dt><dd>Git / GitHub, Azure DevOps, GitHub Actions, Docker</dd>
+        <dt>Practices</dt><dd>OOP, Clean / Hexagonal architecture, unit &amp; integration testing, CI/CD, ADRs</dd>
+        <dt>AI</dt><dd>AI-assisted development and code review (Claude Code)</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">Master's in AI-Powered Software Development</span><span class="entry-date">Ongoing</span></div>
+        <p class="entry-sub">Big School</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">Bachelor's in Computer Science and Engineering</span><span class="entry-date">2025</span></div>
+        <p class="entry-sub">Universidad Pontificia de Salamanca</p>
+      </div>
+      <h2>Languages</h2>
+      <p>Spanish — native · English — C1 (Cambridge)</p>
+      <h2>Other</h2>
+      <p>2nd Dan Judo black belt and federated instructor: years of teaching and leading groups.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

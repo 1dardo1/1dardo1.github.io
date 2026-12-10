@@ -1372,6 +1372,7 @@ strong {
 }
 
 .print-btn {
+  display: inline-flex;
   margin-top: 1.75rem;
   padding: 0 0 0.2rem;
   background: none;
