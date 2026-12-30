@@ -439,13 +439,15 @@ const projects = [
       { value: '0 €', label: { en: 'a month, all on free plans', es: 'al mes, todo en planes gratuitos' } },
     ],
     stack: ['Python 3.14', 'FastAPI', 'PostgreSQL', 'Redis Streams', 'Qdrant', 'Cloudflare Workers AI', 'Ragas', 'Hexagonal Architecture', 'Docker', 'GitHub Actions (CI/CD)'],
-    demoUrl: 'https://devtools-rag-retrieval.onrender.com/',
+    // `portfolio` is not a secret: it is the guests' key, public on purpose, and it only
+    // allows a small shared number of questions and uploads a day.
+    demoUrl: 'https://devtools-rag-retrieval.onrender.com/#key=portfolio',
     demoLabel: { en: 'Try it live', es: 'Pruébalo' },
     demoNote: {
-      en: 'The live version asks for an access key, because it runs on a small free quota.',
-      es: 'La versión en vivo pide una clave de acceso, porque funciona con una cuota gratuita pequeña.',
+      en: 'No sign-up or key needed. Visitors share 20 questions a day, because it runs on a small free quota. If they run out,',
+      es: 'Sin registro ni clave. Los visitantes comparten 20 preguntas al día, porque funciona con una cuota gratuita pequeña. Si se acaban,',
     },
-    accessLabel: { en: 'Ask me for one', es: 'Pídemela' },
+    accessLabel: { en: 'write to me', es: 'escríbeme' },
     demoWait: {
       en: 'If nobody has used it for a while, it can take about a minute to open.',
       es: 'Si lleva un rato sin usarse, puede tardar cerca de un minuto en abrirse.',
