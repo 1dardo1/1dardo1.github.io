@@ -1236,32 +1236,6 @@ strong {
   color: var(--ink);
 }
 
-.featured-detail {
-  display: grid;
-  gap: 1.75rem;
-  color: var(--ink-soft);
-}
-
-.featured-detail h4 {
-  margin-bottom: 0.6rem;
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 450;
-  color: var(--ink);
-}
-
-.featured-challenges {
-  display: grid;
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.featured-challenges strong {
-  display: block;
-  color: var(--ink);
-}
-
 @media (min-width: 900px) {
   .featured-top {
     display: grid;
@@ -1277,14 +1251,6 @@ strong {
   }
   .featured-metrics {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .featured-detail {
-    grid-template-columns: 1fr 2fr;
-    gap: 3rem;
-  }
-  .featured-challenges {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
   }
 }
 

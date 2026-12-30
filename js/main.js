@@ -79,8 +79,6 @@ const translations = {
       code: 'Code',
       demo: 'Demo',
       architecture: 'Architecture',
-      value: 'Why it matters',
-      challenges: 'The hard parts',
     },
     contact: {
       eyebrow: 'Get in touch',
@@ -186,8 +184,6 @@ const translations = {
       code: 'Código',
       demo: 'Demo',
       architecture: 'Arquitectura',
-      value: 'Qué aporta',
-      challenges: 'Lo difícil',
     },
     contact: {
       eyebrow: 'Contacto',
@@ -435,33 +431,6 @@ const projects = [
       en: 'Ask about FastAPI, Pydantic, uv, Redis or pytest in plain language and get an answer written from their documentation, with links to the pages it used. When the documentation does not cover the question, it is built to say so instead of guessing.',
       es: 'Pregunta en lenguaje natural sobre FastAPI, Pydantic, uv, Redis o pytest y recibe una respuesta escrita a partir de su documentación, con enlaces a las páginas que ha usado. Si la documentación no cubre la pregunta, está hecho para decirlo en vez de inventar.',
     },
-    value: {
-      en: 'A language model alone answers from memory: it can mix versions or invent options. Here every answer can be checked against its source, and quality is measured, not assumed. The same design would work for a company’s manuals or internal documents.',
-      es: 'Un modelo de lenguaje por sí solo responde de memoria: puede mezclar versiones o inventar opciones. Aquí cada respuesta se puede comprobar en su fuente, y la calidad se mide en lugar de suponerse. El mismo diseño serviría para los manuales o documentos internos de una empresa.',
-    },
-    challenges: [
-      {
-        title: { en: 'Not losing a document', es: 'No perder un documento' },
-        text: {
-          en: 'Two services talk through events. Each document and its event are saved in one transaction (transactional outbox), so none is stored without being announced.',
-          es: 'Dos servicios se comunican con eventos. Cada documento y su evento se guardan en una sola transacción (transactional outbox), así que ninguno se guarda sin anunciarse.',
-        },
-      },
-      {
-        title: { en: 'Finding the right passage', es: 'Encontrar el pasaje correcto' },
-        text: {
-          en: 'Hybrid search combines meaning with exact words, such as function names, over passages cut without breaking code examples.',
-          es: 'La búsqueda híbrida combina el significado con las palabras exactas, como nombres de funciones, sobre pasajes cortados sin partir los ejemplos de código.',
-        },
-      },
-      {
-        title: { en: 'Knowing whether it works', es: 'Saber si funciona' },
-        text: {
-          en: 'A fixed set of questions, some misspelt and some with no answer in the documentation, measures each version. The misses are published too.',
-          es: 'Un conjunto fijo de preguntas, algunas mal escritas y otras sin respuesta en la documentación, mide cada versión. Los fallos también se publican.',
-        },
-      },
-    ],
     // From the evaluation of 2026-12-30, in the README of devtools-rag-retrieval.
     metrics: [
       { value: '37/39', label: { en: 'questions where it found the right page', es: 'preguntas en las que encontró la página correcta' } },
@@ -469,10 +438,6 @@ const projects = [
       { value: { en: '3.3 s', es: '3,3 s' }, label: { en: 'median time to answer', es: 'tiempo mediano de respuesta' } },
       { value: '0 €', label: { en: 'a month, all on free plans', es: 'al mes, todo en planes gratuitos' } },
     ],
-    role: {
-      en: 'Solo project with AI-assisted development (Claude Code). I set the architecture and the build order and approve every decision, recorded in 60+ ADRs; the AI accelerates the code writing under those rules, and CI enforces strict typing and 1,000+ tests.',
-      es: 'Proyecto en solitario con desarrollo asistido por IA (Claude Code). Fijo la arquitectura y el orden de construcción y apruebo cada decisión, registrada en más de 60 ADRs; la IA acelera la escritura del código bajo esas reglas, y el CI exige tipado estricto y más de 1000 tests.',
-    },
     stack: ['Python 3.14', 'FastAPI', 'PostgreSQL', 'Redis Streams', 'Qdrant', 'Cloudflare Workers AI', 'Ragas', 'Hexagonal Architecture', 'Docker', 'GitHub Actions (CI/CD)'],
     demoUrl: 'https://devtools-rag-retrieval.onrender.com/',
     demoLabel: { en: 'Try it live', es: 'Pruébalo' },
@@ -572,19 +537,6 @@ function renderFeatured(project) {
         <dl class="featured-metrics">
           ${project.metrics.map((m) => `<div><dt>${say(m.label)}</dt><dd>${say(m.value)}</dd></div>`).join('')}
         </dl>
-        <div class="featured-detail">
-          <div>
-            <h4>${t(currentLang, 'projects.value')}</h4>
-            <p>${say(project.value)}</p>
-          </div>
-          <div>
-            <h4>${t(currentLang, 'projects.challenges')}</h4>
-            <ul class="featured-challenges">
-              ${project.challenges.map((c) => `<li><strong>${say(c.title)}</strong> ${say(c.text)}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-        <p class="project-role"><strong>${t(currentLang, 'projects.roleLabel')}</strong> ${say(project.role)}</p>
         <div class="badges">
           ${project.stack.map((tech) => `<span class="badge">${escapeHtml(tech)}</span>`).join('')}
         </div>
