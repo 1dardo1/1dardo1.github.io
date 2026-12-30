@@ -78,6 +78,9 @@ const translations = {
       roleLabel: 'Role:',
       code: 'Code',
       demo: 'Demo',
+      architecture: 'Architecture',
+      value: 'Why it matters',
+      challenges: 'The hard parts',
     },
     contact: {
       eyebrow: 'Get in touch',
@@ -182,6 +185,9 @@ const translations = {
       roleLabel: 'Rol:',
       code: 'Código',
       demo: 'Demo',
+      architecture: 'Arquitectura',
+      value: 'Qué aporta',
+      challenges: 'Lo difícil',
     },
     contact: {
       eyebrow: 'Contacto',
@@ -421,20 +427,67 @@ contactForm.addEventListener('submit', async (event) => {
 // render automatically, and the empty state disappears on its own.
 const projects = [
   {
+    // The main project: `featured` gives it the full width and its own template.
+    featured: true,
     title: 'Devtools RAG System',
-    kicker: { en: 'Python · Event-driven · Open source', es: 'Python · Orientado a eventos · Código abierto' },
+    kicker: { en: 'Main project · AI Engineering', es: 'Proyecto principal · Ingeniería de IA' },
     description: {
-      en: 'Retrieval-augmented generation system over developer documentation, split into independent services. The ingestion service accepts documents, enforces the domain rules and writes each document and its event in a single database transaction (transactional outbox), so nothing is stored without being announced. Event schemas live in a separate, versioned contracts package. The retrieval service (hybrid search on Qdrant, evaluation with Ragas) is the next phase. Running on free-tier hosting: the first request after an idle spell can take about a minute.',
-      es: 'Sistema de generación aumentada por recuperación (RAG) sobre documentación para desarrolladores, dividido en servicios independientes. El servicio de ingesta acepta documentos, aplica las reglas de dominio y escribe cada documento y su evento en una única transacción de base de datos (transactional outbox), de modo que nada se guarda sin ser anunciado. Los esquemas de eventos viven en un paquete de contratos aparte y versionado. El servicio de recuperación (búsqueda híbrida en Qdrant, evaluación con Ragas) es la siguiente fase. Desplegado en hosting gratuito: la primera petición tras un rato inactivo puede tardar cerca de un minuto.',
+      en: 'Ask about FastAPI, Pydantic, uv, Redis or pytest in plain language and get an answer written from their documentation, with links to the pages it used. When the documentation does not cover the question, it is built to say so instead of guessing.',
+      es: 'Pregunta en lenguaje natural sobre FastAPI, Pydantic, uv, Redis o pytest y recibe una respuesta escrita a partir de su documentación, con enlaces a las páginas que ha usado. Si la documentación no cubre la pregunta, está hecho para decirlo en vez de inventar.',
     },
+    value: {
+      en: 'A language model alone answers from memory: it can mix versions or invent options. Here every answer can be checked against its source, and quality is measured, not assumed. The same design would work for a company’s manuals or internal documents.',
+      es: 'Un modelo de lenguaje por sí solo responde de memoria: puede mezclar versiones o inventar opciones. Aquí cada respuesta se puede comprobar en su fuente, y la calidad se mide en lugar de suponerse. El mismo diseño serviría para los manuales o documentos internos de una empresa.',
+    },
+    challenges: [
+      {
+        title: { en: 'Not losing a document', es: 'No perder un documento' },
+        text: {
+          en: 'Two services talk through events. Each document and its event are saved in one transaction (transactional outbox), so none is stored without being announced.',
+          es: 'Dos servicios se comunican con eventos. Cada documento y su evento se guardan en una sola transacción (transactional outbox), así que ninguno se guarda sin anunciarse.',
+        },
+      },
+      {
+        title: { en: 'Finding the right passage', es: 'Encontrar el pasaje correcto' },
+        text: {
+          en: 'Hybrid search combines meaning with exact words, such as function names, over passages cut without breaking code examples.',
+          es: 'La búsqueda híbrida combina el significado con las palabras exactas, como nombres de funciones, sobre pasajes cortados sin partir los ejemplos de código.',
+        },
+      },
+      {
+        title: { en: 'Knowing whether it works', es: 'Saber si funciona' },
+        text: {
+          en: 'A fixed set of questions, some misspelt and some with no answer in the documentation, measures each version. The misses are published too.',
+          es: 'Un conjunto fijo de preguntas, algunas mal escritas y otras sin respuesta en la documentación, mide cada versión. Los fallos también se publican.',
+        },
+      },
+    ],
+    // From the evaluation of 2026-12-30, in the README of devtools-rag-retrieval.
+    metrics: [
+      { value: '37/39', label: { en: 'questions where it found the right page', es: 'preguntas en las que encontró la página correcta' } },
+      { value: '5/5', label: { en: 'unanswerable questions it declined', es: 'preguntas sin respuesta que supo rechazar' } },
+      { value: { en: '3.3 s', es: '3,3 s' }, label: { en: 'median time to answer', es: 'tiempo mediano de respuesta' } },
+      { value: '0 €', label: { en: 'a month, all on free plans', es: 'al mes, todo en planes gratuitos' } },
+    ],
     role: {
-      en: 'Solo project with AI-assisted development (Claude Code). I set the architecture and the build order, and record every non-obvious decision as an ADR (27 so far); the AI accelerates the code writing under those rules, and CI enforces them: strict typing, 270+ tests including integration tests against real containers, and a 99% coverage floor.',
-      es: 'Proyecto en solitario con desarrollo asistido por IA (Claude Code). Fijé la arquitectura y el orden de construcción, y dejo cada decisión no trivial como un ADR (27 hasta ahora); la IA acelera la escritura del código bajo esas reglas, y el CI las hace cumplir: tipado estricto, más de 270 tests —incluidos de integración contra contenedores reales— y un mínimo de cobertura del 99 %.',
+      en: 'Solo project with AI-assisted development (Claude Code). I set the architecture and the build order and approve every decision, recorded in 60+ ADRs; the AI accelerates the code writing under those rules, and CI enforces strict typing and 1,000+ tests.',
+      es: 'Proyecto en solitario con desarrollo asistido por IA (Claude Code). Fijo la arquitectura y el orden de construcción y apruebo cada decisión, registrada en más de 60 ADRs; la IA acelera la escritura del código bajo esas reglas, y el CI exige tipado estricto y más de 1000 tests.',
     },
-    stack: ['Python 3.14', 'FastAPI', 'PostgreSQL', 'Hexagonal Architecture', 'Transactional Outbox', 'Docker', 'GitHub Actions (CI/CD)', 'Render + Neon'],
-    repoUrl: 'https://github.com/1dardo1/devtools-rag-ingestion',
-    demoUrl: 'https://devtools-rag-ingestion.onrender.com/docs',
-    image: '',
+    stack: ['Python 3.14', 'FastAPI', 'PostgreSQL', 'Redis Streams', 'Qdrant', 'Cloudflare Workers AI', 'Ragas', 'Hexagonal Architecture', 'Docker', 'GitHub Actions (CI/CD)'],
+    demoUrl: 'https://devtools-rag-retrieval.onrender.com/',
+    demoLabel: { en: 'Try it live', es: 'Pruébalo' },
+    demoNote: {
+      en: 'The live version asks for an access key, because it runs on a small free quota.',
+      es: 'La versión en vivo pide una clave de acceso, porque funciona con una cuota gratuita pequeña.',
+    },
+    accessLabel: { en: 'Ask me for one', es: 'Pídemela' },
+    demoWait: {
+      en: 'If nobody has used it for a while, it can take about a minute to open.',
+      es: 'Si lleva un rato sin usarse, puede tardar cerca de un minuto en abrirse.',
+    },
+    repoUrl: 'https://github.com/1dardo1/devtools-rag-retrieval',
+    architectureUrl: 'https://github.com/1dardo1/devtools-rag-contracts/blob/main/docs/ARCHITECTURE.md',
+    image: 'img/projects/devtools-rag.jpg',
   },
   {
     title: 'LCP Builder',
@@ -487,6 +540,58 @@ function circleLink(url, label) {
   return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="circle-link"><span class="circle" aria-hidden="true">→</span>${label}</a>`;
 }
 
+function projectMedia(project, title, label) {
+  if (!project.image) return '';
+  const image = `<img src="${escapeHtml(project.image)}" alt="${title} screenshot" loading="lazy">`;
+  return `<div class="project-media">${
+    project.demoUrl
+      ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="project-media-link" aria-label="${title}: ${escapeHtml(label)}">${image}</a>`
+      : image
+  }</div>`;
+}
+
+function renderFeatured(project) {
+  const say = (text) => escapeHtml(typeof text === 'string' ? text : text[currentLang]);
+  const title = escapeHtml(project.title);
+  return `
+      <article class="project-card project-card--featured">
+        <div class="featured-top">
+          ${projectMedia(project, title, project.demoLabel[currentLang])}
+          <div class="project-body">
+            <p class="project-kicker">${say(project.kicker)}</p>
+            <h3 class="project-title">${title}</h3>
+            <p class="project-desc">${say(project.description)}</p>
+            <div class="project-links">
+              <a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${say(project.demoLabel)}<span class="arrow" aria-hidden="true">→</span></a>
+              ${circleLink(project.repoUrl, t(currentLang, 'projects.code'))}
+              ${circleLink(project.architectureUrl, t(currentLang, 'projects.architecture'))}
+            </div>
+            <p class="featured-note">${say(project.demoNote)} <a href="#contacto">${say(project.accessLabel)}</a>. ${say(project.demoWait)}</p>
+          </div>
+        </div>
+        <dl class="featured-metrics">
+          ${project.metrics.map((m) => `<div><dt>${say(m.label)}</dt><dd>${say(m.value)}</dd></div>`).join('')}
+        </dl>
+        <div class="featured-detail">
+          <div>
+            <h4>${t(currentLang, 'projects.value')}</h4>
+            <p>${say(project.value)}</p>
+          </div>
+          <div>
+            <h4>${t(currentLang, 'projects.challenges')}</h4>
+            <ul class="featured-challenges">
+              ${project.challenges.map((c) => `<li><strong>${say(c.title)}</strong> ${say(c.text)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <p class="project-role"><strong>${t(currentLang, 'projects.roleLabel')}</strong> ${say(project.role)}</p>
+        <div class="badges">
+          ${project.stack.map((tech) => `<span class="badge">${escapeHtml(tech)}</span>`).join('')}
+        </div>
+      </article>
+    `;
+}
+
 function renderProjects() {
   const grid = document.getElementById('projects-grid');
   const emptyState = document.getElementById('projects-empty');
@@ -503,20 +608,12 @@ function renderProjects() {
   grid.innerHTML = projects
     .map(
       (project) => {
+        if (project.featured) return renderFeatured(project);
         const title = escapeHtml(project.title);
         const demoLabel = project.demoLabel ? project.demoLabel[currentLang] : t(currentLang, 'projects.demo');
-        const media = `<img src="${escapeHtml(project.image)}" alt="${title} screenshot" loading="lazy">`;
         return `
       <article class="project-card">
-        ${
-          project.image
-            ? `<div class="project-media">${
-                project.demoUrl
-                  ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="project-media-link" aria-label="${title}: ${escapeHtml(demoLabel)}">${media}</a>`
-                  : media
-              }</div>`
-            : ''
-        }
+        ${projectMedia(project, title, demoLabel)}
         <div class="project-body">
           ${project.kicker ? `<p class="project-kicker">${escapeHtml(project.kicker[currentLang])}</p>` : ''}
           <h3 class="project-title">${

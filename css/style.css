@@ -1182,6 +1182,119 @@ strong {
   transform: rotate(-45deg);
 }
 
+/* The main project: full width, above the others */
+.project-card--featured {
+  grid-column: 1 / -1;
+  gap: 1.75rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-card--featured .project-links {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.featured-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.featured-note a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.featured-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 1.5rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.featured-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.featured-metrics dt {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.featured-metrics dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.featured-detail {
+  display: grid;
+  gap: 1.75rem;
+  color: var(--ink-soft);
+}
+
+.featured-detail h4 {
+  margin-bottom: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 450;
+  color: var(--ink);
+}
+
+.featured-challenges {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-challenges strong {
+  display: block;
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .featured-top {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .featured-top .project-body {
+    padding-top: 0;
+  }
+  .project-card--featured .project-title {
+    font-size: 2.75rem;
+  }
+  .featured-metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .featured-detail {
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+  }
+  .featured-challenges {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+/* Two columns for the rest, so that they leave no gap beside them */
+@media (min-width: 900px) {
+  .projects-grid:has(> .project-card--featured) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* A single project gets the featured, side-by-side layout */
 @media (min-width: 900px) {
   .project-card:only-child {
@@ -1546,6 +1659,7 @@ strong {
   .contact-form,
   .project-media,
   .project-links,
+  .featured-note,
   .values,
   .footer-runes,
   .site-footer p:last-child {
@@ -1682,6 +1796,7 @@ strong {
   }
 
   .project-title,
+  .project-card--featured .project-title,
   .project-card:only-child .project-title {
     font-size: 14pt;
   }
