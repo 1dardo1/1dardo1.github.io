@@ -62,15 +62,16 @@
   <h2>Projects</h2>
   <div class="entry">
     <div class="entry-head">
-      <div><span class="entry-title">Devtools RAG System</span> · <span class="entry-org">REST API · event-driven · open source</span></div>
-      <a class="entry-date" href="https://github.com/1dardo1/devtools-rag-ingestion">github.com/1dardo1/devtools-rag-ingestion</a>
+      <div><span class="entry-title">Devtools RAG System</span> · <span class="entry-org">AI Engineering · event-driven · open source</span></div>
+      <a class="entry-date" href="https://github.com/1dardo1/devtools-rag-retrieval">github.com/1dardo1/devtools-rag-retrieval</a>
     </div>
     <ul class="bullets">
-      <li>RAG system over developer docs, split into services. The ingestion service is a <b>REST API (FastAPI)</b> deployed publicly with OpenAPI docs.</li>
-      <li>Hexagonal architecture; each document and its event are written in one PostgreSQL transaction (transactional outbox); versioned event contracts.</li>
-      <li>27 ADRs, 270+ tests including integration tests against real containers, 99% coverage floor enforced in CI.</li>
+      <li>Answers questions on developer docs, citing sources. Two <b>FastAPI</b> services, <b>hybrid search</b> (vector + BM25).</li>
+      <li>Measured on 44 questions: right page found for 37 of 39; all 5 with no answer in the docs declined.</li>
+      <li>Hexagonal architecture, transactional outbox between the services, versioned event contracts.</li>
+      <li>60+ ADRs and 1,000+ tests, with strict typing and integration tests against real containers in CI.</li>
     </ul>
-    <p class="tech"><b>Stack:</b> Python · FastAPI · PostgreSQL · Docker · GitHub Actions · Render + Neon</p>
+    <p class="tech"><b>Stack:</b> Python · FastAPI · PostgreSQL · Redis Streams · Qdrant · Cloudflare Workers AI · Ragas · Docker · GitHub Actions</p>
   </div>
   <div class="entry">
     <div class="entry-head">
@@ -101,10 +102,10 @@
       <dl class="skills">
         <dt>Backend</dt><dd>C# / .NET, .NET Framework, Java, Python, FastAPI, REST APIs</dd>
         <dt>Frontend</dt><dd>Angular, TypeScript, JavaScript, HTML5, CSS3, Flutter</dd>
-        <dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB</dd>
+        <dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Redis Streams, Qdrant</dd>
         <dt>Tools</dt><dd>Git / GitHub, Azure DevOps, GitHub Actions, Docker</dd>
         <dt>Practices</dt><dd>OOP, Clean / Hexagonal architecture, unit &amp; integration testing, CI/CD, ADRs</dd>
-        <dt>AI</dt><dd>AI-assisted development and code review (Claude Code)</dd>
+        <dt>AI</dt><dd>RAG (embeddings, hybrid search, evaluation), AI-assisted development and code review (Claude Code)</dd>
       </dl>
     </section>
     <section>
